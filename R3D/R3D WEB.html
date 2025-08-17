@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R3D MARKET — متجر متكامل</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{--orange:#ff6a00;--dark:#0e0e0f;--panel:#1c1c20;--card:#222229}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      color:#fff;
+      background:url('https://wallpaper.balkan-school.com/wp-content/uploads/2022/07/GTA-San-Andreas-3-1024x650.jpeg') no-repeat center center fixed;
+      background-size:cover;
+    }
+    .overlay{min-height:100%;background:rgba(0,0,0,.6)}
+    header{
+      position:sticky;top:0;z-index:10;
+      background:rgba(0,0,0,.75);
+      border-bottom:2px solid var(--orange);
+      backdrop-filter:saturate(120%) blur(6px);
+    }
+    .header-inner{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:12px 16px}
+    .brand{font-weight:800;letter-spacing:.5px}
+    .brand span{color:var(--orange)}
+    nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:700}
+    nav a:hover{color:var(--orange)}
+    .container{max-width:1100px;margin:24px auto;padding:0 16px}
+    .card{
+      background:var(--card);border-radius:14px;padding:16px;margin:12px 0;
+      box-shadow:0 6px 18px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06)
+    }
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+    .product h3{margin:.2rem 0}
+    .price{color:#ffd28a;font-weight:800}
+    .btn{display:inline-block;background:var(--orange);color:#000;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:800}
+    .btn:focus,.btn:hover{filter:brightness(1.05)}
+    footer{margin-top:40px;padding:16px;text-align:center;background:rgba(0,0,0,.7);border-top:2px solid var(--orange)}
+    .small{opacity:.85;font-size:.95rem}
+    .post-footer{display:block;width:100%;max-width:480px;margin:10px auto 0 auto;border-radius:10px}
+    .form{background:var(--panel);padding:16px;border-radius:14px}
+    input,textarea,select{width:100%;padding:10px;margin:8px 0;background:#101014;border:1px solid #2b2b33;color:#fff;border-radius:10px}
+    label{display:block;margin-top:8px;margin-bottom:4px;color:#ffcaa0}
+    hr.sep{border:none;border-top:1px dashed rgba(255,255,255,.2);margin:14px 0}
+    .badge{display:inline-block;background:#2d2d34;color:#ddd;padding:4px 8px;border-radius:999px;margin:2px 6px 0 0;border:1px solid rgba(255,255,255,.08)}
+    .tab-content {display: none;}
+    .tab-content.active {display: block;}
+    .tabs {display: flex; margin-bottom: 16px; border-bottom: 2px solid var(--orange);}
+    .tab {padding: 10px 16px; cursor: pointer; background: var(--panel); margin-right: 4px; border-radius: 8px 8px 0 0;}
+    .tab.active {background: var(--orange); color: #000; font-weight: bold;}
+    .login-form {max-width: 400px; margin: 50px auto;}
+    .product-image {width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;}
+    .hidden {display: none;}
+    #admin-login {text-align: center;}
+    .social-icons {display: flex; justify-content: center; gap: 15px; margin-top: 15px;}
+    .social-icon {width: 40px; height: 40px; transition: transform 0.3s;}
+    .social-icon:hover {transform: scale(1.1);}
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="overlay">
+  
+<header>
+  <div class="header-inner">
+    <div class="brand">R3D <span>MARKET</span></div>
+    <nav>
+      <a href="#" class="tab-link" data-tab="home">الرئيسية</a>
+      <a href="#" class="tab-link" data-tab="games">الألعاب</a>
+      <a href="#" class="tab-link" data-tab="designs">التصاميم</a>
+      <a href="#" class="tab-link" data-tab="codes">الأكواد</a>
+      <a href="#" class="tab-link" data-tab="social">التواصل</a>
+      <a href="#" class="tab-link" data-tab="admin">الإدارة</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <!-- الصفحة الرئيسية -->
+  <div id="home" class="tab-content active">
+    <div class="card">
+      <h2>موقع R3D</h2>
+      <p class="small">أكثر مضمون لشراء <span class="badge">الأكواد</span><span class="badge">التصاميم</span><span class="badge">الألعاب</span></p>
+      <hr class="sep">
+      <h3>طرق الشراء</h3>
+      <p>من سيرفر الديسكورد في روم <b>شراء</b>.</p>
+      <h3>طرق الدفع</h3>
+      <p><b>كاش فقط</b></p>
+    </div>
+
+    <div class="card">
+      <h2>📰 الأخبار</h2>
+      <div id="news-list">لا توجد أخبار حالياً</div>
+    </div>
+  </div>
+
+  <!-- قسم الألعاب -->
+  <div id="games" class="tab-content">
+    <div class="card">
+      <h2>🎮 قسم الألعاب</h2>
+      <div id="games-list" class="grid"></div>
+    </div>
+  </div>
+
+  <!-- قسم التصاميم -->
+  <div id="designs" class="tab-content">
+    <div class="card">
+      <h2>🎨 قسم التصاميم</h2>
+      <div id="designs-list" class="grid"></div>
+    </div>
+  </div>
+
+  <!-- قسم الأكواد -->
+  <div id="codes" class="tab-content">
+    <div class="card">
+      <h2>💻 قسم الأكواد</h2>
+      <div id="codes-list" class="grid"></div>
+    </div>
+  </div>
+
+  <!-- قسم التواصل -->
+  <div id="social" class="tab-content">
+    <div class="card">
+      <h2>📱 وسائل التواصل</h2>
+      <div class="social-icons">
+        <a href="https://discord.gg/zManVpSs5F" target="_blank" title="Discord">
+          <i class="fab fa-discord social-icon" style="color: #5865F2; font-size: 40px;"></i>
+        </a>
+        <a href="https://www.tiktok.com/@7y_ps" target="_blank" title="TikTok">
+          <i class="fab fa-tiktok social-icon" style="color: #000; font-size: 40px;"></i>
+        </a>
+      </div>
+      <p style="margin-top: 20px;">
+        <a href="https://discord.gg/zManVpSs5F" class="btn" target="_blank">
+          <i class="fab fa-discord"></i> انضم إلى سيرفرنا
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- قسم الإدارة -->
+  <div id="admin" class="tab-content">
+    <div id="admin-login" class="card form">
+      <h2>تسجيل الدخول للإدارة</h2>
+      <label for="admin-username">اسم المستخدم:</label>
+      <input type="text" id="admin-username" placeholder="أدخل اسم المستخدم">
+      
+      <label for="admin-password">كلمة المرور:</label>
+      <input type="password" id="admin-password" placeholder="أدخل كلمة المرور">
+      
+      <button class="btn" onclick="checkAdminLogin()">دخول</button>
+      <p id="login-error" style="color: #ff6a00; margin-top: 10px; display: none;">اسم المستخدم أو كلمة المرور غير صحيحة!</p>
+    </div>
+    
+    <div id="admin-panel" class="card form hidden">
+      <h2>إضافة عنصر جديد</h2>
+      <select id="type">
+        <option value="product">منتج</option>
+        <option value="news">خبر</option>
+      </select>
+      
+      <label for="title">العنوان/الاسم:</label>
+      <input type="text" id="title" required>
+      
+      <label for="desc">الوصف:</label>
+      <textarea id="desc" rows="3"></textarea>
+      
+      <div id="product-fields">
+        <label for="price">السعر:</label>
+        <input type="text" id="price" placeholder="مثال: 5$">
+        
+        <label for="section">القسم:</label>
+        <select id="section">
+          <option value="games">الألعاب</option>
+          <option value="designs">التصاميم</option>
+          <option value="codes">الأكواد</option>
+        </select>
+        
+        <label for="image-url">رابط الصورة (اختياري):</label>
+        <input type="url" id="image-url" placeholder="https://example.com/image.jpg">
+      </div>
+      
+      <label for="link">الرابط (اختياري):</label>
+      <input type="url" id="link" placeholder="https://">
+      
+      <button class="btn" onclick="saveItem()">حفظ العنصر</button>
+      <button class="btn" onclick="clearAll()" style="background:#f44336;margin-top:8px">حذف كل العناصر</button>
+      <button class="btn" onclick="logoutAdmin()" style="background:#555;margin-top:8px">تسجيل الخروج</button>
+    </div>
+  </div>
+</div>
+  
+<footer>
+  <div>مدجر رعد | تم بناء هاذا الموقع من قبل ياسين انس و DS AI</div>
+</footer>
+
+</div>
+
+<script>
+// بيانات تسجيل الدخول للإدارة
+const ADMIN_CREDENTIALS = {
+  username: "yasin",
+  password: "192192192"
+};
+
+// Seed بدون أخبار افتراضية
+(function seed(){
+  const seeded = localStorage.getItem('r3d_seeded_v6');
+  if(seeded) return;
+  const list = JSON.parse(localStorage.getItem('items')||'[]');
+  localStorage.setItem('items', JSON.stringify(list));
+  localStorage.setItem('r3d_seeded_v6','1');
+})();
+
+function getItems(){ return JSON.parse(localStorage.getItem('items')||'[]'); }
+function setItems(arr){ localStorage.setItem('items', JSON.stringify(arr)); }
+
+function saveItem(){
+  const type = document.getElementById('type').value;
+  const title = document.getElementById('title').value.trim();
+  const desc  = document.getElementById('desc').value.trim();
+  const link  = document.getElementById('link').value.trim();
+  if(!title){ alert('أدخل عنوان/اسم'); return; }
+  const obj = { type, title, desc, link, date: Date.now() };
+  if(type==='product'){
+    obj.price = document.getElementById('price').value.trim();
+    obj.section = document.getElementById('section').value;
+    obj.image = document.getElementById('image-url').value.trim();
+  }
+  const arr = getItems();
+  arr.unshift(obj);
+  setItems(arr);
+  alert('✅ تم الحفظ! توجه للصفحات لمشاهدة العنصر.');
+  document.getElementById('title').value='';
+  document.getElementById('desc').value='';
+  document.getElementById('price').value='';
+  document.getElementById('link').value='';
+  document.getElementById('image-url').value='';
+  renderAll();
+}
+
+function clearAll(){
+  if(confirm('هل أنت متأكد من حذف كل العناصر؟')){
+    localStorage.removeItem('items'); 
+    localStorage.removeItem('r3d_seeded_v6');
+    alert('تم الحذف.');
+    renderAll();
+  }
+}
+
+function cardHTML(item){
+  const footerImg = '<img class="post-footer" src="post_footer.png" alt="post image">';
+  if(item.type==='news'){
+    return `<div class="card">
+      <h3>📰 ${item.title}</h3>
+      <p>${item.desc||''}</p>
+      ${item.link?`<a class="btn" target="_blank" href="${item.link}">رابط</a>`:''}
+      ${footerImg}
+    </div>`;
+  }else{
+    const imageHTML = item.image ? `<img src="${item.image}" class="product-image" alt="${item.title}">` : '';
+    return `<div class="card product">
+      ${imageHTML}
+      <h3>${item.title}</h3>
+      <p>${item.desc||''}</p>
+      ${item.price?`<div class="price">💰 ${item.price}</div>`:''}
+      ${item.link?`<a class="btn" target="_blank" href="${item.link}">شراء/تحميل</a>`:''}
+      ${footerImg}
+    </div>`;
+  }
+}
+
+function renderNews(){
+  const wrap = document.getElementById('news-list');
+  if(!wrap) return;
+  wrap.innerHTML='';
+  const newsItems = getItems().filter(i=>i.type==='news');
+  if(newsItems.length === 0) {
+    wrap.innerHTML = '<div class="card">لا توجد أخبار حالياً</div>';
+  } else {
+    newsItems.forEach(i=> wrap.insertAdjacentHTML('beforeend', cardHTML(i)));
+  }
+}
+
+function renderSection(section, elementId){
+  const wrap = document.getElementById(elementId);
+  if(!wrap) return;
+  wrap.innerHTML='';
+  const items = getItems().filter(i=>i.type==='product' && i.section===section);
+  if(items.length===0) wrap.innerHTML = '<div class="card">لا توجد عناصر بعد. استخدم صفحة الإدارة لإضافة منتجات.</div>';
+  items.forEach(i=> wrap.insertAdjacentHTML('beforeend', cardHTML(i)));
+}
+
+function renderAll(){
+  renderNews();
+  renderSection('games', 'games-list');
+  renderSection('designs', 'designs-list');
+  renderSection('codes', 'codes-list');
+}
+
+// نظام تسجيل الدخول للإدارة
+function checkAdminLogin() {
+  const username = document.getElementById('admin-username').value;
+  const password = document.getElementById('admin-password').value;
+  
+  if(username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+    document.getElementById('admin-login').classList.add('hidden');
+    document.getElementById('admin-panel').classList.remove('hidden');
+    document.getElementById('login-error').style.display = 'none';
+    
+    // مسح حقول الدخول
+    document.getElementById('admin-username').value = '';
+    document.getElementById('admin-password').value = '';
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+
+function logoutAdmin() {
+  document.getElementById('admin-login').classList.remove('hidden');
+  document.getElementById('admin-panel').classList.add('hidden');
+}
+
+// Tab functionality
+document.querySelectorAll('.tab-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const tabId = this.getAttribute('data-tab');
+    
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+      tab.classList.remove('active');
+    });
+    
+    // Show selected tab
+    document.getElementById(tabId).classList.add('active');
+    
+    // Update active link
+    document.querySelectorAll('.tab-link').forEach(lnk => {
+      lnk.style.color = '#fff';
+    });
+    this.style.color = 'var(--orange)';
+    
+    // Render content if needed
+    if(tabId === 'home') renderNews();
+    if(tabId === 'games') renderSection('games', 'games-list');
+    if(tabId === 'designs') renderSection('designs', 'designs-list');
+    if(tabId === 'codes') renderSection('codes', 'codes-list');
+    
+    // إذا كان قسم الإدارة ومسجل دخول، إظهار لوحة التحكم
+    if(tabId === 'admin' && localStorage.getItem('adminLoggedIn')) {
+      document.getElementById('admin-login').classList.add('hidden');
+      document.getElementById('admin-panel').classList.remove('hidden');
+    } else if(tabId === 'admin') {
+      document.getElementById('admin-login').classList.remove('hidden');
+      document.getElementById('admin-panel').classList.add('hidden');
+    }
+  });
+});
+
+// Show product fields only when product is selected
+document.getElementById('type').addEventListener('change', function() {
+  const productFields = document.getElementById('product-fields');
+  if(this.value === 'product') {
+    productFields.style.display = 'block';
+  } else {
+    productFields.style.display = 'none';
+  }
+});
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('product-fields').style.display = 'block';
+  renderAll();
+  
+  // تحديد علامة التبويب النشطة بناءً على الرابط
+  const urlParams = new URLSearchParams(window.location.search);
+  const tab = urlParams.get('tab');
+  if(tab) {
+    const tabElement = document.querySelector(`.tab-link[data-tab="${tab}"]`);
+    if(tabElement) tabElement.click();
+  }
+});
+</script>
+</body>
+</html>
